@@ -62,6 +62,7 @@
                 air
                 vite-plus
                 just
+                air
               ]
             );
 

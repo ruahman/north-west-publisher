@@ -1,2 +1,6 @@
 run:
   go run ./main.go
+
+# Rebuild and restart on every .go change (config in .air.toml).
+dev:
+  air
