@@ -59,6 +59,7 @@
                 couchdb3
                 caddy
                 go-bin.versions.${GO_VERSION}
+                air
                 vite-plus
                 just
               ]

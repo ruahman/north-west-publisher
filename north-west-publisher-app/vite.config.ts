@@ -14,6 +14,12 @@ export default defineConfig({
     options: { typeAware: true, typeCheck: true },
   },
   resolve: { tsconfigPaths: true },
+  server: {
+    host: "127.0.0.1",
+    port: 3000,
+    // Hostnames Caddy forwards here; Vite rejects other Host headers.
+    allowedHosts: ["app.north-west-publisher.org"],
+  },
   plugins: lazyPlugins(() => [
     devtools(),
     tailwindcss(),

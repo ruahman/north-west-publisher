@@ -1,0 +1,20 @@
+{
+	# Local development: issue certificates from Caddy's own CA instead of
+	# Let's Encrypt, which can't validate hostnames that only resolve locally.
+	local_certs
+}
+
+# Public app (Vite dev server, north-west-publisher-app)
+app.north-west-publisher.org {
+	reverse_proxy localhost:3000
+}
+
+# Admin console (Vite dev server, north-west-publisher-admin)
+admin.north-west-publisher.org {
+	reverse_proxy localhost:3001
+}
+
+# Backend API (backend/main.go, PORT defaults to 8080)
+api.north-west-publisher.org {
+	reverse_proxy localhost:8080
+}
