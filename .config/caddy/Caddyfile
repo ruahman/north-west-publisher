@@ -18,3 +18,8 @@ admin.north-west-publisher.org {
 api.north-west-publisher.org {
 	reverse_proxy localhost:8080
 }
+
+# CouchDB (`just couchdb`, port 5984)
+data.north-west-publisher.org {
+	reverse_proxy localhost:5984
+}
