@@ -1,2 +1,9 @@
 dev:
   vp run dev
+
+# Run the unit tests once; `just test-watch` re-runs them on change.
+test:
+  vp test run
+
+test-watch:
+  vp test

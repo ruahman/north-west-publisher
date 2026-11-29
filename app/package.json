@@ -6,6 +6,7 @@
     "dev": "vp dev",
     "generate-routes": "tsr generate",
     "build": "vp build",
+    "test": "vp test run",
     "preview": "vp preview"
   },
   "dependencies": {
@@ -16,9 +17,11 @@
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
+    "@solidjs/testing-library": "^0.8.10",
     "@tanstack/devtools-vite": "0.8.7",
     "@tanstack/router-cli": "^1.133.21",
     "@tanstack/router-plugin": "1.169.0",
+    "jsdom": "^31.0.1",
     "typescript": "^6.0.2",
     "vite": "catalog:",
     "vite-plugin-solid": "^2.11.12",

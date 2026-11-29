@@ -1,4 +1,4 @@
 .dev/
-backend/tmp/
+api/tmp/
 /.config/couchdb/data
 /.config/couchdb/local.ini

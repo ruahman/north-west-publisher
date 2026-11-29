@@ -5,4 +5,5 @@ tmp_dir = "tmp"
 cmd = "go build -o ./tmp/server ."
 entrypoint = ["./tmp/server"]
 include_ext = ["go"]
+exclude_regex = ["_test\\.go$"]
 exclude_dir = ["tmp"]

@@ -20,6 +20,11 @@ export default defineConfig({
     // Hostnames Caddy forwards here; Vite rejects other Host headers.
     allowedHosts: ["app.north-west-publisher.org"],
   },
+  test: {
+    environment: "jsdom",
+    include: ["src/**/*.test.{ts,tsx}"],
+    setupFiles: ["./src/test-setup.ts"],
+  },
   plugins: lazyPlugins(() => [
     devtools(),
     tailwindcss(),

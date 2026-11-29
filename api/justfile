@@ -1,6 +1,9 @@
 run:
   go run ./main.go
 
+test:
+  go test -race -cover ./...
+
 # Rebuild and restart on every .go change (config in .air.toml).
 dev:
   air
