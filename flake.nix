@@ -23,7 +23,7 @@
       go-overlay,
     }:
     let
-      GO_VERSION = "1.27.0";
+      GO_VERSION = "1.27.4";
 
       systems = [
         "x86_64-linux"
