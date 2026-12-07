@@ -42,7 +42,7 @@ jobs:
               cd "$project"
               pnpm install --frozen-lockfile
               pnpm test
-              BASE_PATH="$SITE_BASE/$project/" VITE_ROUTER=hash pnpm build
+              BASE_PATH="$SITE_BASE/$project/" VITE_ROUTER=hash VITE_API_MOCK=true pnpm build
             )
             mkdir -p "site/$project"
             cp -R "$project/dist/." "site/$project/"
