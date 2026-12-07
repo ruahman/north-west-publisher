@@ -1,7 +1,7 @@
 /** Contract implemented by both `client.ts` (real) and `mock.ts` (fake). Extend here first. */
 export interface Api {
   /** GET / — the API's hello endpoint. */
-  hello(): Promise<string>;
+  hello: () => Promise<string>;
 }
 
 export class ApiError extends Error {
