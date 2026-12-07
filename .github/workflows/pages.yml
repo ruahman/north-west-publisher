@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; let a running one finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Project site: https://<user>.github.io/<repo>/
+  SITE_BASE: /${{ github.event.repository.name }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install, test and build each frontend
+        run: |
+          mkdir -p site
+          cp .github/pages/index.html site/index.html
+          for project in app admin; do
+            (
+              cd "$project"
+              pnpm install --frozen-lockfile
+              pnpm test
+              BASE_PATH="$SITE_BASE/$project/" VITE_ROUTER=hash pnpm build
+            )
+            mkdir -p "site/$project"
+            cp -R "$project/dist/." "site/$project/"
+          done
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

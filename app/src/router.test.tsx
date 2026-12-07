@@ -1,11 +1,14 @@
 import { RouterProvider, createMemoryHistory, createRouter } from "@tanstack/solid-router";
 import { cleanup, render, screen } from "@solidjs/testing-library";
-import { afterEach, describe, expect, it } from "vite-plus/test";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { getRouter } from "./router";
 import { routeTree } from "./routeTree.gen";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
 
 describe("getRouter", () => {
   it("returns a new router each call", () => {
@@ -52,5 +55,30 @@ describe("routing", () => {
 
     const heading = await screen.findByRole("heading", { level: 1 });
     expect(heading.textContent).toBe("Welcome to North West Publisher");
+  });
+});
+
+describe("getRouter on a sub-path (GitHub Pages)", () => {
+  it("uses the default browser history and the Vite base path in normal builds", () => {
+    vi.stubEnv("BASE_URL", "/north-west-publisher/x/");
+    const { options } = getRouter();
+
+    expect(options.basepath).toBe("/north-west-publisher/x/");
+    expect(options.history).toBeUndefined();
+  });
+
+  it("uses hash history and a root basepath when VITE_ROUTER is hash", () => {
+    vi.stubEnv("BASE_URL", "/north-west-publisher/x/");
+    vi.stubEnv("VITE_ROUTER", "hash");
+    const { options } = getRouter();
+
+    expect(options.basepath).toBe("/");
+    expect(options.history).toBeDefined();
+  });
+
+  it("ignores other VITE_ROUTER values", () => {
+    vi.stubEnv("VITE_ROUTER", "browser");
+
+    expect(getRouter().options.history).toBeUndefined();
   });
 });

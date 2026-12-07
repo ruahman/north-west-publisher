@@ -7,6 +7,8 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import solidPlugin from "vite-plugin-solid";
 
 export default defineConfig({
+  // Set by the GitHub Pages workflow; dev and Caddy keep serving from "/".
+  base: process.env.BASE_PATH ?? "/",
   fmt: {},
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
